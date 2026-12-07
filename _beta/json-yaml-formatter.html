@@ -1,0 +1,129 @@
+---
+layout: tool
+title: JSON / YAML Formatter
+slug: json-yaml-formatter
+icon: align
+permalink: /beta/json-yaml-formatter
+category: Formatting
+description: Validate, format and query JSON or YAML.
+keywords: json yaml yml format formatter lint linter validate validator pretty print beautify minify indent sort keys tree jsonpath query path valid document
+---
+
+<div class="tool-controls">
+  <div class="tool-seg" role="radiogroup" aria-label="Format">
+    <input type="radio" name="format" id="format-json" value="json" checked>
+    <label for="format-json">JSON</label>
+    <input type="radio" name="format" id="format-yaml" value="yaml">
+    <label for="format-yaml">YAML</label>
+  </div>
+
+  {% comment %}
+    Hidden rather than disabled when YAML is chosen. There is no minified YAML
+    to switch to, and a control that cannot do anything is worse than one that
+    is not there.
+  {% endcomment %}
+  <div class="tool-seg" role="radiogroup" aria-label="Style" id="style">
+    <input type="radio" name="style" id="style-pretty" value="pretty" checked>
+    <label for="style-pretty">Pretty</label>
+    <input type="radio" name="style" id="style-minify" value="minify">
+    <label for="style-minify">Minify</label>
+  </div>
+
+  <label class="tool-check" id="indent-field">
+    Indent
+    <select class="tool-select" id="indent">
+      <option value="2" selected>2 spaces</option>
+      <option value="4">4 spaces</option>
+      <option value="tab" id="indent-tab">Tab</option>
+    </select>
+  </label>
+
+  <label class="tool-check">
+    <input type="checkbox" id="sort">
+    Sort keys
+  </label>
+
+  <button type="button" class="tool-button--ghost monospace" id="sample">Sample</button>
+  <button type="button" class="tool-button--ghost monospace" id="open">Open file</button>
+</div>
+
+{% comment %}
+  Pulling one value out of a large document is the other thing people open a
+  formatter to do, and scrolling is a poor way to do it.
+{% endcomment %}
+<div class="tool-field tool-gap-s">
+  <label class="tool-label monospace" for="query">Path</label>
+  <input type="text" class="tool-text tool-text--mono" id="query" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="$.meta.stars — or $..name, $.tags[*], $.tags[0:2]">
+</div>
+
+<div class="tool-panes tool-gap">
+  <div class="tool-pane" id="input-pane">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="input-label">JSON</span>
+      <span class="tool-row">
+        <span class="tool-label monospace" id="input-size"></span>
+        <button type="button" class="tool-button--ghost monospace" id="goto" hidden>Go to the error</button>
+        <button type="button" class="tool-button--ghost monospace" id="paste">Paste</button>
+        <button type="button" class="tool-button--ghost monospace" id="clear">Clear</button>
+      </span>
+    </div>
+    <textarea class="tool-area" id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="input-label" aria-describedby="drop-hint"></textarea>
+    <p class="tool-hint smol" id="drop-hint">Drop a .json or .yaml file here.</p>
+  </div>
+
+  <div class="tool-pane">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="output-label">Formatted</span>
+      <span class="tool-row">
+        <span class="tool-label monospace" id="output-size"></span>
+        <button type="button" class="tool-button--ghost monospace" id="copy">Copy</button>
+        <button type="button" class="tool-button--ghost monospace" id="download">Download</button>
+
+        {% comment %}
+          Empty in the markup and filled by the script, which also unhides it —
+          with JavaScript off there is nowhere for a result to go.
+        {% endcomment %}
+        <label class="tool-send" hidden>
+          <span class="visually-hidden">Send the output to another tool</span>
+          <select id="send"></select>
+        </label>
+      </span>
+    </div>
+    <textarea class="tool-area" id="output" readonly spellcheck="false" aria-labelledby="output-label"></textarea>
+  </div>
+</div>
+
+{% comment %}
+  The document as a shape rather than as text. Each row is a <details>, so
+  collapsing is the browser's own behaviour and the keyboard reaches it without
+  any help from here.
+{% endcomment %}
+<div class="tool-pane tool-gap" id="tree-pane" hidden>
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="tree-label">Tree</span>
+    <span class="tool-row">
+      <span class="tool-label monospace" id="shape"></span>
+      <button type="button" class="tool-button--ghost monospace" id="expand-all">Expand all</button>
+      <button type="button" class="tool-button--ghost monospace" id="collapse-all">Collapse all</button>
+    </span>
+  </div>
+  <div class="tool-tree" id="tree" aria-labelledby="tree-label"></div>
+  <p class="tool-hint smol">Click a key to put its path in the box above.</p>
+</div>
+
+{% comment %}
+  Everything here is valid input — a document that fails outright is reported on
+  the status line instead. These are the things that parse and still want
+  saying: a duplicate key, a number too large to survive a round trip, comments
+  about to be dropped.
+{% endcomment %}
+<div class="tool-pane tool-gap" id="findings" hidden>
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="findings-label">Worth a look</span>
+  </div>
+  <dl class="tool-kv" id="findings-list" aria-labelledby="findings-label"></dl>
+</div>
+
+<p class="tool-note">
+  JSON values are kept exactly; the tree and path results may round very large numbers. Formatting YAML removes comments.
+</p>

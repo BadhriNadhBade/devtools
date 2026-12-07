@@ -1,0 +1,84 @@
+---
+layout: tool
+title: Lorem Ipsum Generator
+slug: lorem-ipsum-generator
+icon: book
+permalink: /beta/lorem-ipsum-generator
+category: Text
+description: Generate placeholder text.
+keywords: lorem ipsum placeholder dummy text filler generate html markdown paragraphs
+---
+
+<div class="tool-controls">
+  <label class="tool-check">
+    How many
+    <input type="number" class="tool-text tool-number" id="count" value="3" min="1" max="200" step="1">
+  </label>
+
+  <div class="tool-seg" role="radiogroup" aria-label="Unit">
+    <input type="radio" name="units" id="units-paragraphs" value="paragraphs" checked>
+    <label for="units-paragraphs">Paragraphs</label>
+    <input type="radio" name="units" id="units-sentences" value="sentences">
+    <label for="units-sentences">Sentences</label>
+    <input type="radio" name="units" id="units-words" value="words">
+    <label for="units-words">Words</label>
+  </div>
+
+  <button type="button" class="tool-button monospace" id="generate">Generate</button>
+</div>
+
+<div class="tool-controls">
+  <div class="tool-seg" role="radiogroup" aria-label="Format">
+    <input type="radio" name="format" id="format-text" value="text" checked>
+    <label for="format-text">Text</label>
+    <input type="radio" name="format" id="format-html" value="html">
+    <label for="format-html">HTML</label>
+    <input type="radio" name="format" id="format-markdown" value="markdown">
+    <label for="format-markdown">Markdown</label>
+  </div>
+
+  <label class="tool-check">
+    Vocabulary
+    <select class="tool-select" id="flavour">
+      <option value="lorem" selected>Lorem ipsum</option>
+      <option value="corporate">Corporate</option>
+      <option value="tech">Technical</option>
+    </select>
+  </label>
+
+  <label class="tool-check">
+    <input type="checkbox" id="start-with-lorem" checked>
+    Start with the stock opening
+  </label>
+
+  {% comment %}
+    Only meaningful once the output has markup to carry them, so it appears
+    with the formats that do.
+  {% endcomment %}
+  <label class="tool-check" id="rich-field" hidden>
+    <input type="checkbox" id="rich" checked>
+    Headings and lists
+  </label>
+</div>
+
+<div class="tool-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="output-label">Output</span>
+    <span class="tool-row">
+      <span class="tool-label monospace" id="size"></span>
+      <button type="button" class="tool-button--ghost monospace" id="copy">Copy</button>
+      <button type="button" class="tool-button--ghost monospace" id="download">Download</button>
+
+      {% comment %}
+        Placeholder text exists to be measured. Empty in the markup and filled
+        by the script, which also unhides it — with JavaScript off there is
+        nowhere for a result to go.
+      {% endcomment %}
+      <label class="tool-send" hidden>
+        <span class="visually-hidden">Send the output to another tool</span>
+        <select id="send"></select>
+      </label>
+    </span>
+  </div>
+  <textarea class="tool-area" id="output" readonly spellcheck="false" aria-labelledby="output-label"></textarea>
+</div>

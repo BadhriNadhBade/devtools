@@ -1,0 +1,135 @@
+---
+layout: tool
+title: Regex Tester
+slug: regex-tester
+icon: braces
+permalink: /beta/regex-tester
+category: Text
+description: Test patterns with live matches.
+keywords: regex regexp regular expression match test pattern groups replace substitute split capture library
+---
+
+<div class="tool-field">
+  <label class="tool-label monospace" for="pattern">Pattern</label>
+  <input type="text" class="tool-text tool-text--mono" id="pattern" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="\w+@\w+\.\w+">
+</div>
+
+<div class="tool-controls tool-gap-s">
+  <div class="tool-seg" role="radiogroup" aria-label="Operation">
+    <input type="radio" name="op" id="op-match" value="match" checked>
+    <label for="op-match">Match</label>
+    <input type="radio" name="op" id="op-replace" value="replace">
+    <label for="op-replace">Replace</label>
+    <input type="radio" name="op" id="op-split" value="split">
+    <label for="op-split">Split</label>
+  </div>
+
+  <span class="tool-label monospace">Flags</span>
+  <label class="tool-check"><input type="checkbox" class="flag" value="g" checked> <span class="monospace">g</span> global</label>
+  <label class="tool-check"><input type="checkbox" class="flag" value="i"> <span class="monospace">i</span> ignore case</label>
+  <label class="tool-check"><input type="checkbox" class="flag" value="m"> <span class="monospace">m</span> multiline</label>
+  <label class="tool-check"><input type="checkbox" class="flag" value="s"> <span class="monospace">s</span> dot matches newline</label>
+  <label class="tool-check"><input type="checkbox" class="flag" value="u"> <span class="monospace">u</span> unicode</label>
+  <button type="button" class="tool-button--ghost monospace" id="sample">Sample</button>
+  <button type="button" class="tool-button--ghost monospace" id="open">Open file</button>
+</div>
+
+{% comment %}
+  The patterns nobody should have to write from memory. Each one loads its own
+  text as well, so the result is visible the moment it is picked rather than
+  after finding something to try it on.
+{% endcomment %}
+<div class="tool-presets" id="library">
+  <span class="tool-label monospace">Library</span>
+</div>
+
+{% comment %}
+  Only in the way when the operation is not a substitution, so it is not there
+  then. `$1` and `$<name>` mean what they mean in String.replace.
+{% endcomment %}
+<div class="tool-field tool-gap-s" id="replacement-field" hidden>
+  <label class="tool-label monospace" for="replacement">Replace with</label>
+  <input type="text" class="tool-text tool-text--mono" id="replacement" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="$1 — or $&amp;, $&lt;name&gt;, $$">
+</div>
+
+<div class="tool-pane tool-gap" id="input-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="input-label">Test text</span>
+    <span class="tool-row">
+      <span class="tool-label monospace" id="count"></span>
+      <button type="button" class="tool-button--ghost monospace" id="paste">Paste</button>
+      <button type="button" class="tool-button--ghost monospace" id="clear">Clear</button>
+    </span>
+  </div>
+  <textarea class="tool-area tool-area--short" id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="input-label" aria-describedby="drop-hint"></textarea>
+  <p class="tool-hint smol" id="drop-hint">Drop a text file here to run the pattern over it.</p>
+</div>
+
+<div class="tool-pane tool-gap" id="highlight-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="highlight-label">Matches in context</span>
+  </div>
+  <pre class="tool-out tool-out--wrap" id="highlight" aria-labelledby="highlight-label"></pre>
+</div>
+
+{% comment %}
+  Replace and split both produce text rather than a list of hits, so they get a
+  box that can be copied out whole.
+{% endcomment %}
+<div class="tool-pane tool-gap" id="result-pane" hidden>
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="result-label">Result</span>
+    <span class="tool-row">
+      <button type="button" class="tool-button--ghost monospace" id="copy">Copy</button>
+      <button type="button" class="tool-button--ghost monospace" id="apply">Use as input</button>
+
+      {% comment %}
+        Empty in the markup and filled by the script, which also unhides it —
+        with JavaScript off there is nowhere for a result to go.
+      {% endcomment %}
+      <label class="tool-send" hidden>
+        <span class="visually-hidden">Send the result to another tool</span>
+        <select id="send"></select>
+      </label>
+    </span>
+  </div>
+  <textarea class="tool-area" id="result" readonly spellcheck="false" aria-labelledby="result-label"></textarea>
+</div>
+
+<div class="tool-pane tool-gap" id="matches-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="matches-label">Match list</span>
+  </div>
+  <div id="matches" aria-labelledby="matches-label"></div>
+</div>
+
+<details class="tool-gap-l">
+  <summary class="monospace smol">Cheatsheet</summary>
+  <dl class="tool-kv tool-gap-s">
+    <dt>.</dt><dd>any character except newline</dd>
+    <dt>\w \d \s</dt><dd>word, digit, whitespace</dd>
+    <dt>\W \D \S</dt><dd>not word, digit, whitespace</dd>
+    <dt>[abc]</dt><dd>any of a, b or c</dd>
+    <dt>[^abc]</dt><dd>not a, b or c</dd>
+    <dt>[a-g]</dt><dd>character between a and g</dd>
+    <dt>^abc$</dt><dd>start / end of the string</dd>
+    <dt>\b \B</dt><dd>word, not-word boundary</dd>
+    <dt>\t \n \r</dt><dd>tab, linefeed, carriage return</dd>
+    <dt>(abc)</dt><dd>capture group</dd>
+    <dt>(?&lt;name&gt;abc)</dt><dd>named capture group</dd>
+    <dt>\1</dt><dd>backreference to group 1</dd>
+    <dt>(?:abc)</dt><dd>non-capturing group</dd>
+    <dt>(?=abc) (?!abc)</dt><dd>positive / negative lookahead</dd>
+    <dt>(?&lt;=abc) (?&lt;!abc)</dt><dd>positive / negative lookbehind</dd>
+    <dt>a* a+ a?</dt><dd>0 or more, 1 or more, 0 or 1</dd>
+    <dt>a{5} a{2,}</dt><dd>exactly five, two or more</dd>
+    <dt>a{1,3}</dt><dd>between one and three</dd>
+    <dt>a+? a{2,}?</dt><dd>match as few as possible</dd>
+    <dt>ab|cd</dt><dd>match ab or cd</dd>
+  </dl>
+  <dl class="tool-kv tool-gap-s">
+    <dt>$&amp;</dt><dd>in a replacement: the whole match</dd>
+    <dt>$1 $&lt;name&gt;</dt><dd>in a replacement: a capture group</dd>
+    <dt>$$</dt><dd>in a replacement: a literal dollar sign</dd>
+  </dl>
+</details>

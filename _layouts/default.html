@@ -8,6 +8,7 @@
 <!doctype html>
 <html lang="{{ lang }}">
   <head>
+    {% if page.collection == "beta" %}<meta name="robots" content="noindex">{% endif %}
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="text/html; charset=utf-8" http-equiv="content-type">
     <link rel="icon" href="/assets/img/fav.svg" type="image/svg+xml" sizes="24x24">
@@ -36,7 +37,7 @@
     and relying on that would leave every tool page silently untagged — and
     so laid out at the narrow reading width instead of the tool width.
   {% endcomment %}
-  {% if page.collection == "tools" %}
+  {% if page.collection == "tools" or page.collection == "beta" and page.category %}
     {% assign page_type = "tool" %}
   {% else %}
     {% assign page_type = page.type %}
@@ -48,7 +49,16 @@
         points back up at the main site, so the subdomain never becomes a
         dead end.
       {% endcomment %}
-      {% if page.root == true %}
+      {% if page.collection == "beta" %}
+        <div class="logo-container">
+          {% if page.url == "/beta/" %}
+            <a href="/" aria-label="Current version" class="back-link">&leftarrow;</a>
+          {% else %}
+            <a href="/beta/" aria-label="All beta tools" class="back-link">&leftarrow;</a>
+          {% endif %}
+          <span class="font">DevTools beta</span>
+        </div>
+      {% elsif page.root == true %}
         <div class="logo-container">
           <a href="https://badhrinadh.com/" aria-label="badhrinadh.com" class="back-link">&leftarrow;</a>
           <span class="font">Badhri Nadh</span>
@@ -67,14 +77,15 @@
     <main>
       {{ content }}
     </main>
+    {% if page.collection == "beta" %}{% assign base = "/beta" %}{% endif %}
     <footer>
       <hr class="hr">
       <nav class="monospace" aria-label="About this site">
         <a href="https://badhrinadh.com/">{{ site.i18n[lang].home }}</a>
         <hr class="inline-hr">
-        <a href="/accessibility-statement">{{ site.i18n[lang].accessibility }}</a>
+        <a href="{{ base }}/accessibility-statement">{{ site.i18n[lang].accessibility }}</a>
         <hr class="inline-hr">
-        <a href="/colophon">{{ site.i18n[lang].colophon }}</a>
+        <a href="{{ base }}/colophon">{{ site.i18n[lang].colophon }}</a>
         <hr class="inline-hr">
         <a href="https://github.com/BadhriNadhBade/devtools">{{ site.i18n[lang].source }}</a>
       </nav>

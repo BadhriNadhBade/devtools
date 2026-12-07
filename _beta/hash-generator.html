@@ -1,0 +1,73 @@
+---
+layout: tool
+title: Hash Generator
+slug: hash-generator
+icon: hash
+permalink: /beta/hash-generator
+category: Encoding
+description: Generate and verify checksums.
+keywords: hash md5 sha1 sha256 sha384 sha512 crc32 checksum digest hmac file verify sha-1 sha-256 sha-384 sha-512
+---
+
+<div class="tool-controls">
+  <button type="button" class="tool-button--ghost monospace" id="sample">Sample</button>
+  <button type="button" class="tool-button--ghost monospace" id="open">Open file</button>
+  <label class="tool-check">
+    <input type="checkbox" id="uppercase">
+    Uppercase
+  </label>
+  <label class="tool-check">
+    <input type="checkbox" id="hmac">
+    HMAC
+  </label>
+</div>
+
+{% comment %}
+  Only in the way when HMAC is off, so it is not there then. The key is a
+  secret like any other, which is why this tool remembers none of its fields.
+{% endcomment %}
+<div class="tool-field" id="key-field" hidden>
+  <label class="tool-label monospace" for="key">Key</label>
+  <input type="text" class="tool-text tool-text--mono" id="key" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="the shared secret">
+</div>
+
+<div class="tool-pane" id="input-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="input-label">Text</span>
+    <span class="tool-row">
+      <span class="tool-label monospace" id="input-size"></span>
+      <button type="button" class="tool-button--ghost monospace" id="paste">Paste</button>
+      <button type="button" class="tool-button--ghost monospace" id="clear">Clear</button>
+    </span>
+  </div>
+
+  <p class="tool-file" id="source" hidden>
+    <span class="monospace" id="source-name"></span>
+    <button type="button" class="tool-button--ghost monospace" id="source-clear" aria-label="Remove the loaded file">Remove</button>
+  </p>
+
+  <textarea class="tool-area tool-area--short" id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="input-label" aria-describedby="drop-hint"></textarea>
+  <p class="tool-hint smol" id="drop-hint">Drop a file here to checksum it.</p>
+</div>
+
+{% comment %}
+  The reason most people are here: they have a digest from somewhere else and
+  want to know whether this file is that file. Takes a bare digest or a whole
+  line of `sha256sum` output, because that is what gets copied.
+{% endcomment %}
+<div class="tool-field tool-gap">
+  <label class="tool-label monospace" for="expected">Compare against</label>
+  <input type="text" class="tool-text tool-text--mono" id="expected" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="paste a digest you were given">
+  <p class="tool-hint smol" id="verdict" hidden></p>
+</div>
+
+<div class="tool-pane tool-gap">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="digest-label">Digests</span>
+  </div>
+  <dl class="tool-kv" id="digests" aria-labelledby="digest-label"></dl>
+</div>
+
+<p class="tool-note">
+  CRC32, MD5 and SHA-1 are not secure. For passwords, use bcrypt or Argon2.
+</p>

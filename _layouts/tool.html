@@ -23,7 +23,7 @@ layout: default
 </noscript>
 
 <p class="tool-note">
-  Runs entirely in this tab. Nothing you paste is uploaded, logged, or sent anywhere.
+  {% if page.collection == "beta" %}Runs in your browser. Nothing is uploaded.{% else %}Runs entirely in this tab. Nothing you paste is uploaded, logged, or sent anywhere.{% endif %}
   <br>
   {% comment %}
     Every tool binds the same two keys through `shortcuts()` in lib/ui.js, and

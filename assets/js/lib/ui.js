@@ -507,7 +507,7 @@ export function sendTo(select, slugs, getText, from) {
 
   for (const slug of offered) {
     const option = document.createElement('option')
-    option.value = `/${slug}`
+    option.value = location.pathname.startsWith('/beta/') ? `/beta/${slug}` : `/${slug}`
     option.textContent = DESTINATIONS[slug]
     select.append(option)
   }

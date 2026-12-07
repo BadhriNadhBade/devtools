@@ -1,0 +1,97 @@
+---
+layout: tool
+title: URL Encoder / Decoder
+slug: url-encoder-decoder
+icon: link
+permalink: /beta/url-encoder-decoder
+category: Encoding
+description: Encode, decode and edit URLs.
+keywords: url uri percent encode decode escape unescape encodeURIComponent query string parameters parse inspect punycode
+---
+
+<div class="tool-controls">
+  <div class="tool-seg" role="radiogroup" aria-label="Mode">
+    <input type="radio" name="mode" id="mode-encode" value="encode" checked>
+    <label for="mode-encode">Encode</label>
+    <input type="radio" name="mode" id="mode-decode" value="decode">
+    <label for="mode-decode">Decode</label>
+    <input type="radio" name="mode" id="mode-inspect" value="inspect">
+    <label for="mode-inspect">Inspect</label>
+  </div>
+
+  <div class="tool-seg" role="radiogroup" aria-label="Scope" id="scope">
+    <input type="radio" name="scope" id="scope-component" value="component" checked>
+    <label for="scope-component">Component</label>
+    <input type="radio" name="scope" id="scope-full" value="full">
+    <label for="scope-full">Whole URL</label>
+  </div>
+
+  {% comment %}
+    Form encoding is the one place `+` means a space rather than a plus, and
+    which of the two a given string wants is not something that can be read off
+    the string itself.
+  {% endcomment %}
+  <label class="tool-check" id="plus-field">
+    <input type="checkbox" id="plus">
+    <code>+</code> is a space
+  </label>
+</div>
+
+<p class="desc" id="scope-hint"></p>
+
+<div class="tool-panes">
+  <div class="tool-pane">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="input-label">Input</span>
+      <span class="tool-row">
+        <button type="button" class="tool-button--ghost monospace" id="paste">Paste</button>
+        <button type="button" class="tool-button--ghost monospace" id="clear">Clear</button>
+        <button type="button" class="tool-button--ghost monospace" id="sample">Sample</button>
+      </span>
+    </div>
+    <textarea class="tool-area" id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="input-label"></textarea>
+  </div>
+
+  <div class="tool-pane">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="output-label">Output</span>
+      <span class="tool-row">
+        <button type="button" class="tool-button--ghost monospace" id="again" hidden>Decode again</button>
+        <button type="button" class="tool-button--ghost monospace" id="copy">Copy</button>
+
+        {% comment %}
+          A decoded parameter is often JSON or Base64 in disguise. Empty in the
+          markup and filled by the script, which also unhides it — with
+          JavaScript off there is nowhere for a result to go.
+        {% endcomment %}
+        <label class="tool-send" hidden>
+          <span class="visually-hidden">Send the output to another tool</span>
+          <select id="send"></select>
+        </label>
+      </span>
+    </div>
+    <textarea class="tool-area" id="output" readonly spellcheck="false" aria-labelledby="output-label"></textarea>
+  </div>
+</div>
+
+{% comment %}
+  Inspect mode. The parts list is read-only — an address is what it is — but
+  the query table is not: editing a value there rewrites the URL above it,
+  which is the thing people actually open a URL parser to do.
+{% endcomment %}
+<div id="inspect" hidden>
+  <div class="tool-pane tool-gap">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="parts-label">Parts</span>
+    </div>
+    <dl class="tool-kv" id="parts" aria-labelledby="parts-label"></dl>
+  </div>
+
+  <div class="tool-pane tool-gap">
+    <div class="tool-pane-head">
+      <span class="tool-label monospace" id="params-label">Query</span>
+      <button type="button" class="tool-button--ghost monospace" id="add">Add parameter</button>
+    </div>
+    <div id="params" aria-labelledby="params-label"></div>
+  </div>
+</div>

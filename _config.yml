@@ -16,6 +16,9 @@ collections:
   # means adding one file.
   tools:
     output: true
+  # Preview of the next version, served under /beta. Delete once promoted.
+  beta:
+    output: true
   # Standalone pages — the colophon, the accessibility statement, 404.
   pages:
     output: true

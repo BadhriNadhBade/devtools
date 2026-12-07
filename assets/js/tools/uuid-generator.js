@@ -12,6 +12,8 @@ const hint = $('#version-hint')
 const nameFields = $('#name-fields')
 const namespace = $('#namespace')
 const customNamespace = $('#custom-namespace')
+// Only the beta page wraps the input in a field of its own.
+const customNamespaceField = $('#custom-namespace-field')
 const name = $('#name')
 const secretFields = $('#secret-fields')
 const secretLength = $('#secret-length')
@@ -315,7 +317,7 @@ async function generate() {
 
   nameFields.hidden = version !== '5'
   secretFields.hidden = version !== 'secret'
-  customNamespace.hidden = namespace.value !== 'custom'
+  ;(customNamespaceField || customNamespace).hidden = namespace.value !== 'custom'
 
   let values
 
