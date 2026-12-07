@@ -5,8 +5,8 @@ slug: json-yaml-formatter
 icon: align
 permalink: /json-yaml-formatter
 category: Formatting
-description: Check that a document is valid, say exactly where it is not, lay it out again, walk it as a tree, and pull single values out of it by path.
-keywords: json yaml yml format formatter lint linter validate validator pretty print beautify minify indent sort keys tree jsonpath query path
+description: Validate, format and query JSON or YAML.
+keywords: json yaml yml format formatter lint linter validate validator pretty print beautify minify indent sort keys tree jsonpath query path valid document
 ---
 
 <div class="tool-controls">
@@ -125,5 +125,5 @@ keywords: json yaml yml format formatter lint linter validate validator pretty p
 </div>
 
 <p class="tool-note">
-  JSON is reformatted by changing whitespace and nothing else, so a number too long for a <code>double</code> and keys that a parser would reorder both come out exactly as they went in. YAML has to be rebuilt from its structure, which loses comments and blank lines — you will be told when there are any to lose. The tree and the path box both read the document through a parser, so a number too large for a <code>double</code> is rounded <em>there</em> even though the formatted output beside it is not.
+  JSON values are kept exactly; the tree and path results may round very large numbers. Formatting YAML removes comments.
 </p>

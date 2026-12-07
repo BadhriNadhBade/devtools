@@ -5,8 +5,8 @@ slug: hash-generator
 icon: hash
 permalink: /hash-generator
 category: Encoding
-description: CRC32, MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests of text or a whole file — and a box to check one against the value you were given.
-keywords: hash md5 sha1 sha256 sha384 sha512 crc32 checksum digest hmac file verify
+description: Generate and verify checksums.
+keywords: hash md5 sha1 sha256 sha384 sha512 crc32 checksum digest hmac file verify sha-1 sha-256 sha-384 sha-512
 ---
 
 <div class="tool-controls">
@@ -69,5 +69,5 @@ keywords: hash md5 sha1 sha256 sha384 sha512 crc32 checksum digest hmac file ver
 </div>
 
 <p class="tool-note">
-  CRC32 detects accidental corruption and nothing else. MD5 and SHA-1 are broken for anything security-related — treat all three as checksums for matching against existing values, not as a way to protect data. For storing passwords use a purpose-built function like bcrypt or Argon2, never a raw digest.
+  CRC32, MD5 and SHA-1 are not secure. For passwords, use bcrypt or Argon2.
 </p>

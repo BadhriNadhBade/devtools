@@ -5,7 +5,7 @@ slug: uuid-generator
 icon: key
 permalink: /uuid-generator
 category: Encoding
-description: Generate random v4, time-ordered v7, name-based v5 UUIDs or ULIDs in bulk — and read back what any identifier you already have is made of.
+description: Generate and inspect UUIDs and ULIDs.
 keywords: uuid guid v4 v5 v7 ulid random identifier generate namespace inspect decode timestamp
 ---
 
@@ -64,9 +64,9 @@ keywords: uuid guid v4 v5 v7 ulid random identifier generate namespace inspect d
     </select>
   </label>
 
-  <label class="tool-check">
+  <label class="tool-check" id="custom-namespace-field" hidden>
     Custom namespace
-    <input type="text" class="tool-text tool-text--mono tool-text--inline" id="custom-namespace" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="a UUID" hidden>
+    <input type="text" class="tool-text tool-text--mono tool-text--inline" id="custom-namespace" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="a UUID">
   </label>
 
   <label class="tool-check">
@@ -119,5 +119,5 @@ keywords: uuid guid v4 v5 v7 ulid random identifier generate namespace inspect d
 </div>
 
 <p class="tool-note">
-  v4, v7 and secrets are drawn from <code>crypto.getRandomValues</code>. v5 is a SHA-1 of the namespace and name, so it is reproducible rather than random — the same two inputs give the same UUID on any machine. v1 is deliberately not offered: it embeds the generating machine's MAC address, and v7 sorts by time without that.
+  v5 is not random: the same namespace and name give the same UUID.
 </p>

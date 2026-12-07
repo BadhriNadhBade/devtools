@@ -5,7 +5,7 @@ slug: jwt-decoder
 icon: token
 permalink: /jwt-decoder
 category: Encoding
-description: Read the header and payload of a JSON Web Token, translate its timestamps, and check the signature against a key you supply.
+description: Decode and verify tokens.
 keywords: jwt json web token decode verify signature bearer claims exp iat hmac rsa ecdsa jwk
 ---
 
@@ -85,5 +85,5 @@ keywords: jwt json web token decode verify signature bearer claims exp iat hmac 
   reads the token and nothing more, and people do conflate the two.
 {% endcomment %}
 <p class="tool-note">
-  With no key in the box this decodes the token and <strong>does not</strong> check it — anyone can mint a token with any payload. With a key it verifies the signature here, in this tab, against the algorithm the header names; a token that verifies against a key you fetched yourself is trustworthy, one that verifies against a key the token pointed you at is not.
+  Without a key, the token is <strong>not</strong> verified. Only trust keys you got yourself, not from the token.
 </p>

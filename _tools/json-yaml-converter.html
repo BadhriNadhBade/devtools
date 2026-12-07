@@ -5,10 +5,10 @@ slug: json-yaml-converter
 icon: swap
 permalink: /json-yaml-converter
 category: Formatting
-description: Convert between JSON, YAML, TOML, XML, CSV, .env files and query strings, reading anchors, merge keys and quoted fields the way a real parser does.
+description: Convert JSON, YAML, CSV, .env and query strings, with TOML and XML output.
 # "json yaml converter" stays in the keywords so the old name still finds this
 # from the filter, even though the tool now does more than the two.
-keywords: json yaml yml toml xml csv env dotenv query string convert converter config compose kubernetes serialize transform
+keywords: json yaml yml toml xml csv env dotenv query string convert converter config compose kubernetes serialize transform anchors merge
 ---
 
 <div class="tool-controls">
@@ -89,9 +89,9 @@ keywords: json yaml yml toml xml csv env dotenv query string convert converter c
   inventing an encoding nobody else reads back, each one says what it did.
 {% endcomment %}
 <p class="tool-note">
-  Plain YAML scalars are resolved against the 1.2 core schema, so <code>yes</code>, <code>off</code> and <code>2024-01-01</code> stay strings while <code>true</code>, <code>0x1f</code> and <code>1e3</code> do not. Anchors, aliases, merge keys and block scalars are all read; a stream holding more than one document is not, because JSON has nowhere to put the second one.
+  YAML 1.2. Multi-document files are not supported.
 </p>
 
 <p class="tool-note">
-  CSV is a table and will not hold a nested document — it says so rather than guessing. <code>.env</code> and query strings are flat, so a nested document is flattened into dotted or underscored keys on the way out, and comes back as those keys rather than as the structure it started with.
+  CSV cannot hold nested data. <code>.env</code> and query strings flatten it.
 </p>

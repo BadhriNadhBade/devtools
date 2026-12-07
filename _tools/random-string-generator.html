@@ -5,7 +5,7 @@ slug: random-string-generator
 icon: dice
 permalink: /random-string-generator
 category: Text
-description: Random strings and passphrases from your browser's cryptographic random source, with the entropy and the time it would take to guess spelled out.
+description: Generate secure strings and passphrases.
 keywords: random string password generate secret token nonce passphrase diceware entropy pin hex api key
 ---
 
@@ -100,5 +100,5 @@ keywords: random string password generate secret token nonce passphrase diceware
 </div>
 
 <p class="tool-note">
-  Generated with <code>crypto.getRandomValues</code> and rejection sampling, so every character and every word in the alphabet is equally likely — no modulo bias. The guessing time assumes an offline attack at ten billion guesses a second against a fast hash; against a slow one like Argon2 it is far longer, and against a leaked plaintext database it is nothing at all. Nothing generated here is stored, remembered or sent anywhere.
+  Guess time assumes ten billion guesses a second.
 </p>
