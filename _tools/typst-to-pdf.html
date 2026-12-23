@@ -1,0 +1,48 @@
+---
+layout: tool
+title: Typst to PDF
+slug: typst-to-pdf
+icon: file
+permalink: /typst-to-pdf
+category: Formatting
+description: Turn Typst markup or plain text into a PDF, compiled by Typst itself inside your browser.
+keywords: typst pdf convert converter document typeset markup latex text to pdf export report
+---
+
+<div class="tool-controls">
+  <label class="tool-check">
+    Input
+    <select class="tool-select" id="format">
+      <option value="typst" selected>Typst</option>
+      <option value="text">Plain text</option>
+    </select>
+  </label>
+
+  <button type="button" class="tool-button monospace" id="convert">Convert to PDF</button>
+  <button type="button" class="tool-button--ghost monospace" id="download" disabled>Download PDF</button>
+  <button type="button" class="tool-button--ghost monospace" id="sample">Sample</button>
+  <button type="button" class="tool-button--ghost monospace" id="open">Open file</button>
+</div>
+
+<div class="tool-pane" id="input-pane">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="input-label">Typst</span>
+    <span class="tool-row">
+      <button type="button" class="tool-button--ghost monospace" id="paste">Paste</button>
+      <button type="button" class="tool-button--ghost monospace" id="clear">Clear</button>
+    </span>
+  </div>
+  <textarea class="tool-area" id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="input-label" aria-describedby="drop-hint"></textarea>
+  <p class="tool-hint smol" id="drop-hint">Drop a .typ or text file here.</p>
+</div>
+
+<div class="tool-pane tool-gap">
+  <div class="tool-pane-head">
+    <span class="tool-label monospace" id="problems-label">Compiler messages</span>
+  </div>
+  <textarea class="tool-area tool-area--short" id="problems" readonly spellcheck="false" aria-labelledby="problems-label"></textarea>
+</div>
+
+<p class="tool-note">
+  Built on <a href="https://github.com/typst/typst">Typst</a>. A document here is a single file: it cannot include images or other files, or import <code>@preview</code> packages. The fonts are Libertinus Serif, New Computer Modern Math and DejaVu Sans Mono, so text in scripts they do not cover will be missing from the PDF.
+</p>

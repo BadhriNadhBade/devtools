@@ -24,3 +24,11 @@
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+
+# The Typst compiler runs in a worker, and a worker is governed by the policy on
+# its own script. Only this one may run WebAssembly and fetch from this origin
+# (the compiler and its fonts). `!` drops the site-wide policy first — two
+# policies would be enforced together, and the stricter would win.
+/assets/js/lib/typst-worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'
